@@ -1,46 +1,27 @@
 # ColorLens — See Colors. Understand Everyone.
 
-Chrome Extension (Manifest V3) that helps people with Color Vision Deficiency (CVD) tell colors apart,
-and previews how a page looks under 8 CVD profiles. Fully local: no account, no backend, no analytics.
+## Why ColorLens?
 
-## Install (developer mode)
+ColorLens তৈরি করার মূল উদ্দেশ্য হলো Color Vision Deficiency (CVD) থাকা মানুষদের জন্য ইন্টারনেটকে আরও সহজ, স্বাচ্ছন্দ্যময় এবং accessible করে তোলা।
 
-```bash
-npm install
-npm run build        # type-checks, then builds into dist/
-npm test             # unit tests (27)
-```
+অনেক মানুষ প্রতিদিন ওয়েবসাইট, ডিজিটাল কনটেন্ট, চার্ট, বাটন এবং বিভিন্ন UI element-এর রং আলাদা করতে সমস্যার সম্মুখীন হন। বিশেষ করে যেসব ডিজাইনে তথ্য বোঝার জন্য রঙের ওপর নির্ভর করতে হয়, সেগুলো ব্যবহার করা তাদের জন্য কঠিন হতে পারে।
 
-1. Open `chrome://extensions`
-2. Turn on **Developer mode**
-3. **Load unpacked** → choose the **`dist`** folder (not the project folder)
-4. Open any website (`https://...`), click the ColorLens icon, pick a **Vision profile**.
-   Note: the default profile is *Normal Vision*, which intentionally changes nothing.
-5. After every rebuild press the reload icon on the extension card, then refresh the website.
+এই সমস্যাটি মাথায় রেখেই ColorLens-এর ধারণা তৈরি করা হয়েছে।
 
-## What each part does
+## Our Purpose
 
-| Part | File | Job |
-|---|---|---|
-| Popup UI | `src/App.tsx` | Controls, per-site saving, settings screen |
-| Content script | `src/content/` | Applies ONE SVG filter to the page, updates its values, removes it cleanly |
-| Background worker | `src/background/` | Keyboard shortcuts (Chrome Commands API) |
-| Color engine | `src/core/` | Simulation, correction, interpolation, settings, validation, migration |
+আমাদের লক্ষ্য হলো এমন একটি সহজলভ্য টুল তৈরি করা, যা Color Vision Deficiency সম্পর্কে সচেতনতা বাড়াবে এবং ভিন্ন ধরনের Color Vision থাকা মানুষদের ডিজিটাল অভিজ্ঞতাকে আরও ভালো করতে সাহায্য করবে।
 
-Settings are stored in `chrome.storage.local`; the content script reacts to storage changes, so slider
-moves apply instantly without reloading the page.
+ColorLens-এর মাধ্যমে আমরা চাই:
 
-## Keyboard shortcuts (customizable at `chrome://extensions/shortcuts`)
+- ওয়েব ব্যবহারে রঙ-সংক্রান্ত বাধা কমাতে সাহায্য করতে।
+- Color Vision Deficiency থাকা মানুষদের জন্য আরও inclusive digital experience তৈরি করতে।
+- বিভিন্ন ধরনের Color Vision কীভাবে ওয়েবসাইটের রংকে প্রভাবিত করে, তা বুঝতে সাহায্য করতে।
+- ডিজিটাল accessibility সম্পর্কে সচেতনতা বাড়াতে।
+- সবার জন্য আরও অন্তর্ভুক্তিমূলক ওয়েব তৈরিতে অবদান রাখতে।
 
-- `Alt+Shift+C` toggle ColorLens · `Alt+Shift+S` Enhance ↔ Simulate · `Alt+Shift+X` disable in this tab (press again to resume)
+## Our Vision
 
-## Permissions
+আমরা বিশ্বাস করি, প্রযুক্তি সবার জন্য হওয়া উচিত। রঙ দেখার পার্থক্য যেন কারও ডিজিটাল অভিজ্ঞতার পথে বাধা হয়ে না দাঁড়ায়—ColorLens সেই লক্ষ্যেই তৈরি।
 
-- `storage` — save preferences locally.
-- `activeTab` — read the current tab's address when the popup or a shortcut is used.
-- Content script on `http(s)://*/*` — required so saved per-site settings apply automatically on page load
-  (`document_start`, no flash). It reads only the hostname and applies a local filter; it makes no network requests.
-
-## Color engine
-
-See `docs/ALGORITHMS.md`.  Restricted pages (`chrome://`, Chrome Web Store, `file://`) show a friendly message.
+**See Colors. Understand Everyone.**
