@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<defs>
+ <linearGradient id="eye" x1="12" y1="30" x2="112" y2="98" gradientUnits="userSpaceOnUse"><stop stop-color="#42C7FF"/><stop offset=".34" stop-color="#5667FF"/><stop offset=".68" stop-color="#9A55F5"/><stop offset="1" stop-color="#FF6B75"/></linearGradient>
+ <linearGradient id="iris" x1="42" y1="42" x2="87" y2="91" gradientUnits="userSpaceOnUse"><stop stop-color="#26D6C8"/><stop offset=".48" stop-color="#FFCB4A"/><stop offset="1" stop-color="#FF647D"/></linearGradient>
+ <filter id="shadow" x="0" y="0" width="128" height="128" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#13294B" flood-opacity=".28"/></filter>
+</defs>
+<path d="M8 64C23 42 42 29 64 29s41 13 56 35C105 86 86 99 64 99S23 86 8 64Z" fill="#F8FBFF" filter="url(#shadow)"/>
+<path d="M15 64c13-18 30-28 49-28s36 10 49 28c-13 18-30 28-49 28S28 82 15 64Z" fill="url(#eye)"/>
+<circle cx="64" cy="64" r="24" fill="url(#iris)"/>
+<circle cx="64" cy="64" r="15" fill="#142A4A"/>
+<circle cx="57" cy="54" r="6" fill="#fff" opacity=".96"/>
+<circle cx="76" cy="76" r="3" fill="#fff" opacity=".8"/>
+<path d="M15 64c13-18 30-28 49-28s36 10 49 28c-13 18-30 28-49 28S28 82 15 64Z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+</svg>

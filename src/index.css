@@ -1,0 +1,6 @@
+@import "tailwindcss";
+:root { font-synthesis:none; text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased; }
+html, body { margin:0; min-width:380px; min-height:100%; }
+body { overflow-x:hidden; }
+button, select, input { font:inherit; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline:2px solid #5795ff; outline-offset:2px; }
